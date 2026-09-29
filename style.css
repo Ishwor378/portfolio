@@ -14,6 +14,11 @@ body {
     font-family: sans-serif;
 }
 
+p {
+    text-align: justify;
+    hyphens: auto;
+}
+
 .nav {
     position: fixed;
     top: 0;
@@ -651,6 +656,10 @@ body {
     .hero-inner {
         flex-direction: column;
         text-align: center;
+    }
+
+    .hero-visual {
+        order: -1;
     }
 
     .hero-title {
