@@ -50,17 +50,27 @@ contactForm.addEventListener("submit", (event) => {
 });
 
 const menuToggle = document.getElementById("menuToggle");
-const mobileNavLinks = document.querySelector(".nav-links");
-const mobileNavActions = document.querySelector(".nav-actions");
+const navInner = document.querySelector(".nav-inner");
 
 menuToggle.addEventListener("click", () => {
-    mobileNavLinks.classList.toggle("open");
-    mobileNavActions.classList.toggle("open");
+    const isOpen = navInner.classList.toggle("menu-open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
 });
 
 document.querySelectorAll(".nav-links a").forEach((link) => {
     link.addEventListener("click", () => {
-        mobileNavLinks.classList.remove("open");
-        mobileNavActions.classList.remove("open");
+        navInner.classList.remove("menu-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open menu");
     });
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && navInner.classList.contains("menu-open")) {
+        navInner.classList.remove("menu-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open menu");
+        menuToggle.focus();
+    }
 });
